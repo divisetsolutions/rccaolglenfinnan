@@ -242,8 +242,8 @@ export default async function WeddingsPage() {
           </div>
           <Reveal image className="hidden lg:sticky lg:top-32 lg:block">
             <ArchPhoto
-              src="/img/glenfinnan-autumn.jpg"
-              alt="St Mary & St Finnan in autumn, with the hills of Loch Shiel behind"
+              src="/img/glenfinnan-church-blue-sky.jpg"
+              alt="St Mary & St Finnan under a bright sky, with Loch Shiel behind"
               className="aspect-[3/4]"
               sizes="280px"
             />

@@ -7,7 +7,7 @@ import { Reveal } from '@/components/site/Reveal';
 import type { FeedItem } from '@/lib/feeds';
 
 /** Our own photos when a story has none, so every card has a picture. These are section pictures, not photos of the story. */
-export const FALLBACK = { parish: '/img/glenfinnan-prayer.jpg', diocese: '/img/glenfinnan-autumn.jpg', scotland: '/img/loch-linnhe-corran.jpg' };
+export const FALLBACK = { parish: '/img/glenfinnan-prayer.jpg', diocese: '/img/glenfinnan-church-blue-sky.jpg', scotland: '/img/loch-linnhe-corran.jpg' };
 
 function CardPicture({ src, sizes }: { src: string; sizes: string }) {
   return (

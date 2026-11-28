@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Newsletter',
   description: 'Read or download the weekly newsletter of the Catholic parish of Caol and Glenfinnan: Mass intentions, notices and the week ahead at St John’s, Caol and St Mary & St Finnan, Glenfinnan.',
   alternates: { canonical: '/newsletters' },
-  openGraph: shareCard('/newsletters', sharePhoto('/img/caol-exterior.jpg', 'St John the Evangelist, Caol')),
+  openGraph: shareCard('/newsletters', sharePhoto('/img/caol-snow-blue-hour.jpg', 'St John the Evangelist, Caol, in snow at first light')),
 };
 
 export default async function NewslettersPage() {

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <PageHeader title="Gallery" lede="Our two churches through the seasons." image="/img/glenfinnan-autumn.jpg" />
+      <PageHeader title="Gallery" lede="Our two churches through the seasons." image="/img/glenfinnan-church-snow.jpg" />
       {Object.values(CHURCHES).map((c, n) => (
         <Section key={c.id} tone={n % 2 ? 'white' : 'mist'}>
           <SectionHeading title={`${c.name}, ${c.place}`} />

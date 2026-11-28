@@ -58,6 +58,7 @@ export const CHURCHES = {
       { src: '/img/caol-altar.jpg', alt: 'Candles lit around the altar at St John’s' },
       { src: '/img/caol-nave.jpg', alt: 'Looking down the nave of St John’s towards the sanctuary' },
       { src: '/img/caol-cross.jpg', alt: 'The Lenten cross at St John’s' },
+      { src: '/img/caol-snow-blue-hour.jpg', alt: 'St John’s, Caol, in snow at first light' },
     ],
     summary:
       'A family church among the houses of Caol, where most of the parish lives and works. Built in 1970, with a wide star of a ceiling that gathers everyone round the altar.',
@@ -95,6 +96,9 @@ export const CHURCHES = {
       { src: '/img/glenfinnan-lady-chapel.jpg', alt: 'The Lady chapel at St Mary & St Finnan' },
       { src: '/img/glenfinnan-stations.jpg', alt: 'A Station of the Cross and the Sacred Heart statue at Glenfinnan' },
       { src: '/img/glenfinnan-autumn.jpg', alt: 'St Mary & St Finnan in autumn, with the hills of Loch Shiel behind' },
+      { src: '/img/glenfinnan-church-blue-sky.jpg', alt: 'St Mary & St Finnan under a bright sky, with Loch Shiel behind' },
+      { src: '/img/glenfinnan-church-snow.jpg', alt: 'St Mary & St Finnan in winter snow' },
+      { src: '/img/glenfinnan-stag.jpg', alt: 'A red deer stag at Glenfinnan' },
     ],
     summary:
       'A Gothic church on the hillside above Loch Shiel, designed by Edward Welby Pugin and completed in 1873. Pilgrims and travellers from all over the world step inside every day.',
@@ -209,11 +213,11 @@ export const SACRAMENTS = [
 export const RIBBON = [
   { src: '/img/glenfinnan-exterior.jpg', alt: 'St Mary & St Finnan above Loch Shiel' },
   { src: '/img/caol-interior.jpg', alt: 'Inside St John’s, Caol' },
-  { src: '/img/loch.jpg', alt: 'Still water and pine woods in the West Highlands' },
+  { src: '/img/glenfinnan-church-snow.jpg', alt: 'St Mary & St Finnan in winter snow' },
   { src: '/img/glenfinnan-interior.jpg', alt: 'The rose window at Glenfinnan' },
   { src: '/img/caol-altar.jpg', alt: 'The altar at St John’s lit with candles' },
-  { src: '/img/glenfinnan-autumn.jpg', alt: 'Glenfinnan church in autumn' },
-  { src: '/img/caol-exterior.jpg', alt: 'St John’s, Caol, under snow' },
+  { src: '/img/glenfinnan-stag.jpg', alt: 'A red deer stag at Glenfinnan' },
+  { src: '/img/caol-snow-blue-hour.jpg', alt: 'St John’s, Caol, in snow at first light' },
   { src: '/img/glenfinnan-nave.jpg', alt: 'The tartan aisle at Glenfinnan' },
 ];
 
@@ -236,6 +240,10 @@ export const FOCUS: Record<string, string> = {
   '/img/glenfinnan-prayer.jpg': '42% 50%',
   '/img/glenfinnan-church-loch-shiel.jpg': '60% 50%', // church on the right, loch on the left
   '/img/loch-linnhe-corran.jpg': '53% 50%', // snowy peak centred
+  '/img/glenfinnan-church-snow.jpg': '36% 50%',
+  '/img/glenfinnan-church-blue-sky.jpg': '70% 50%',
+  '/img/caol-snow-blue-hour.jpg': '62% 50%',
+  '/img/glenfinnan-stag.jpg': '54% 50%',
   '/img/loch-shiel-hills.jpg': '82% 50%', // keeps the water of Loch Shiel in the tall arch crop
   '/img/glenfinnan-lady-chapel.jpg': '50% 66%',
   '/img/glenfinnan-stations.jpg': '50% 45%',
