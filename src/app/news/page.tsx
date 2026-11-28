@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   title: 'News',
   description: 'News from the Catholic parish of Caol and Glenfinnan, with stories from the Diocese of Argyll and the Isles and the wider Church.',
   alternates: { canonical: '/news' },
-  openGraph: shareCard('/news', sharePhoto('/img/loch.jpg', 'Still water and pine woods in the West Highlands')),
+  openGraph: shareCard('/news', sharePhoto('/img/glenfinnan-church-loch-shiel.jpg', 'St Mary & St Finnan, Glenfinnan, with Loch Shiel behind')),
 };
 
 export default async function Page() {
   const [articles, rome, scotland, diocese] = await Promise.all([getArticles('news'), getVaticanNews(1), getScotlandNews(1), getDioceseNews()]);
   return (
     <>
-      <PageHeader title="News" lede="What is happening in the parish, the deanery and the diocese." image="/img/glenfinnan-autumn.jpg" />
+      <PageHeader title="News" lede="What is happening in the parish, the deanery and the diocese." image="/img/glenfinnan-church-loch-shiel.jpg" />
       <Section>
         <ArticleList articles={articles} base="/news" empty="There is no news posted at the moment. The weekly newsletter carries all current notices." />
       </Section>

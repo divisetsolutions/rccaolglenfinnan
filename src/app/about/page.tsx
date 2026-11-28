@@ -26,8 +26,8 @@ export default function AboutPage() {
       <PageHeader
         title="Our parish"
         lede="A Catholic community in Lochaber, in the Diocese of Argyll and the Isles. One priest, two churches, and a people who look out for one another."
-        image="/img/loch.jpg"
-        imageAlt="Still water and pine woods in the West Highlands"
+        image="/img/loch-shiel-hills.jpg"
+        imageAlt="The hills above Loch Shiel at Glenfinnan"
       />
 
       <Section tone="white">

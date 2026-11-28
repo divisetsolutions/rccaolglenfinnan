@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Safeguarding',
   description: 'Safeguarding in the parish of Caol and Glenfinnan and the Diocese of Argyll and the Isles, and who to contact with a concern.',
   alternates: { canonical: '/safeguarding' },
-  openGraph: shareCard('/safeguarding', sharePhoto('/img/caol-exterior.jpg', 'St John the Evangelist, Caol')),
+  openGraph: shareCard('/safeguarding', sharePhoto('/img/caol-exterior-snow.jpg', 'St John the Evangelist, Caol, in winter snow')),
 };
 
 export default function SafeguardingPage() {

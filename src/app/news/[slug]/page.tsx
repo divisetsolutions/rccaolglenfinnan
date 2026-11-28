@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = await getArticle((await params).slug);
-  return article ? { title: article.title, description: article.excerpt || plainSummary(article.content), alternates: { canonical: `/news/${article.id}` }, openGraph: shareCard(`/news/${article.id}`, article.featuredImageUrl ? { url: article.featuredImageUrl, alt: article.featuredImageCaption || article.title } : sharePhoto('/img/loch.jpg', 'Still water and pine woods in the West Highlands'), 'article') } : { title: 'Not found' };
+  return article ? { title: article.title, description: article.excerpt || plainSummary(article.content), alternates: { canonical: `/news/${article.id}` }, openGraph: shareCard(`/news/${article.id}`, article.featuredImageUrl ? { url: article.featuredImageUrl, alt: article.featuredImageCaption || article.title } : sharePhoto('/img/glenfinnan-church-loch-shiel.jpg', 'St Mary & St Finnan, Glenfinnan, with Loch Shiel behind'), 'article') } : { title: 'Not found' };
 }
 
 export default async function Page({ params }: Props) {

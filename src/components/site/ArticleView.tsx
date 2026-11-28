@@ -53,7 +53,7 @@ export function ArticleList({ articles, base, empty }: { articles: Article[]; ba
     <div>
       <Link href={`${base}/${lead.id}`} className="group grid items-center gap-8 rounded-[2rem] bg-white p-6 shadow-soft md:grid-cols-2 md:p-10">
         <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-mist-2">
-          <Image src={lead.featuredImageUrl || '/img/glenfinnan-autumn.jpg'} alt="" fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+          <Image src={lead.featuredImageUrl || '/img/glenfinnan-church-loch-shiel.jpg'} alt="" fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         </div>
         <div>
           <p className="text-slate">{lead.occasion ? `${lead.occasion}. ` : ''}{longDate(lead.date)}</p>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Your privacy',
   description: 'What happens to the details you share with the parish of Caol and Glenfinnan through this website, and your rights.',
   alternates: { canonical: '/privacy' },
-  openGraph: shareCard('/privacy', sharePhoto('/img/glenfinnan-exterior.jpg', 'St Mary & St Finnan above Loch Shiel')),
+  openGraph: shareCard('/privacy', sharePhoto('/img/glenfinnan-church-path.jpg', 'The path up to St Mary & St Finnan, Glenfinnan')),
 };
 
 const ext = { target: '_blank', rel: 'noopener noreferrer', className: 'link' } as const;

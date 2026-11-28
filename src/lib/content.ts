@@ -234,6 +234,9 @@ export const FOCUS: Record<string, string> = {
   '/img/weddings/glenfinnan-church-wedding-aisle-rose-window.jpg': '50% 85%', // rose window under the arch tip, aisle below
   '/img/weddings/glenfinnan-church-wedding-sanctuary-rose-window.jpg': '51% 92%', // rose window under the arch tip, the couple's chairs below
   '/img/glenfinnan-prayer.jpg': '42% 50%',
+  '/img/glenfinnan-church-loch-shiel.jpg': '60% 50%', // church on the right, loch on the left
+  '/img/loch-linnhe-corran.jpg': '53% 50%', // snowy peak centred
+  '/img/loch-shiel-hills.jpg': '82% 50%', // keeps the water of Loch Shiel in the tall arch crop
   '/img/glenfinnan-lady-chapel.jpg': '50% 66%',
   '/img/glenfinnan-stations.jpg': '50% 45%',
   '/img/fr-charles.jpg': '62% 50%',
