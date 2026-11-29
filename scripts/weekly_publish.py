@@ -13,7 +13,8 @@ Rules that keep private texts off the site:
   * A homily is published only if its file name looks like a Sunday or feast
     day ("Homily_33rd_Sunday_Ordinary_Time_Year_A_15th_November_2026.docx").
     Funeral, requiem, wedding and anniversary homilies never match.
-  * A homily is published only after 3 pm on the day it was preached.
+  * A homily or newsletter is published as soon as it is saved, up to two days
+    before its date (Friday or Saturday for a Sunday). Fr Charles's choice, Nov 2026.
   * Anything the script is unsure about is skipped and written to the log.
 """
 import datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
@@ -72,10 +73,8 @@ def find_homilies(now, state):
             if DENY.search(p.name) or not ALLOW.search(m.group('occ')):
                 continue
             date = parse_date(m, m.group('y'))
-            if not date or not (now.date() - dt.timedelta(days=21) <= date <= now.date()):
+            if not date or not (now.date() - dt.timedelta(days=21) <= date <= now.date() + dt.timedelta(days=2)):
                 continue
-            if date == now.date() and now.hour < 15:
-                continue                      # not yet preached at both churches
             key, mtime = f'homily:{p}', p.stat().st_mtime
             if state.get(key) == mtime:
                 continue
@@ -91,8 +90,8 @@ def find_newsletters(now, state):
         for p in sorted((NEWSLETTERS / str(year)).glob('*.docx')):
             m = NEWSLETTER.match(p.name)
             date = parse_date(m, year) if m else None
-            # Saturday evening's newsletter is dated for the Sunday, so allow one day ahead.
-            if not date or not (now.date() - dt.timedelta(days=8) <= date <= now.date() + dt.timedelta(days=1)):
+            # A newsletter is dated for the Sunday, so allow it from the Friday before.
+            if not date or not (now.date() - dt.timedelta(days=8) <= date <= now.date() + dt.timedelta(days=2)):
                 continue
             key, mtime = f'newsletter:{p}', p.stat().st_mtime
             if state.get(key) == mtime:
