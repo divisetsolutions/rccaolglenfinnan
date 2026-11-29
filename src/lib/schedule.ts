@@ -124,6 +124,20 @@ export function nextService(items: ScheduleItem[], now: Date = new Date()): Agen
   return null;
 }
 
+/**
+ * The day the "at a glance" box should show: today while any service is still to come,
+ * otherwise the next day with a service. Returns every entry that day (finished and
+ * cancelled ones included) and the id of the next one still to start.
+ */
+export function serviceDay(items: ScheduleItem[], now: Date = new Date()): { day: AgendaDay; nextId: string | null } | null {
+  const { date, minutes } = londonNow(now);
+  for (const day of buildAgenda(items, date, 14)) {
+    const upcoming = day.entries.find((e) => !e.cancelled && (day.date !== date || e.minutes > minutes));
+    if (upcoming) return { day, nextId: upcoming.id };
+  }
+  return null;
+}
+
 /** The regular weekly pattern for one church, Sunday first. */
 export function weeklyPattern(items: ScheduleItem[], church: string) {
   return WEEKDAYS.map((weekday) => ({
