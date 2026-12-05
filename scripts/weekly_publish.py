@@ -15,6 +15,8 @@ Rules that keep private texts off the site:
     Funeral, requiem, wedding and anniversary homilies never match.
   * A homily or newsletter is published as soon as it is saved, up to two days
     before its date (Friday or Saturday for a Sunday). Fr Charles's choice, Nov 2026.
+  * A newsletter or homily with DRAFT anywhere in its file name is never published.
+    Remove the word when it is finished and it goes up at the next run (Fr Charles's choice, 5 Dec 2026).
   * Anything the script is unsure about is skipped and written to the log.
 """
 import datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
@@ -37,6 +39,7 @@ from homilies_to_json import convert  # noqa: E402
 MONTHS = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
 DAY_MONTH = r'(?P<d>\d{1,2})(?:st|nd|rd|th)?[_\-. ]+(?P<mon>[A-Za-z]{3,9})\.?'
 HOMILY = re.compile(r'^Homily[_\-](?P<occ>.+?)(?:[_\-]Year[_\-](?P<yr>[ABC]))?[_\-]' + DAY_MONTH + r'[_\-]?(?P<y>\d{4})(?:_\d+| \(\d+\))?\.docx$', re.I)
+DRAFT = re.compile(r'draft', re.I)
 NEWSLETTER = re.compile(r'^(?!~\$).*?[_\- ]' + DAY_MONTH + r'(?: \(\d+\))?\.docx$', re.I)
 ALLOW = re.compile(r'sunday|saints|ascension|pentecost|trinity|corpus|assumption|king|advent|lent|easter|christmas|nativity|epiphany|baptism_of_the_lord|holy_family|peter_and_paul|immaculate|mother_of_god|ash_wednesday|holy_thursday|good_friday|vigil|palm|presentation|annunciation', re.I)
 DENY = re.compile(r'requiem|funeral|marriage|wedding|anni|memorial|jubilee|bidding', re.I)
@@ -68,7 +71,7 @@ def find_homilies(now, state):
     for year in {now.year, now.year - 1}:
         for p in sorted((HOMILIES / str(year)).glob('*.docx')):
             m = HOMILY.match(p.name)
-            if not m:
+            if not m or DRAFT.search(p.name):
                 continue
             if DENY.search(p.name) or not ALLOW.search(m.group('occ')):
                 continue
@@ -88,6 +91,8 @@ def find_newsletters(now, state):
     found = {}
     for year in {now.year, now.year - 1}:
         for p in sorted((NEWSLETTERS / str(year)).glob('*.docx')):
+            if DRAFT.search(p.name):
+                continue
             m = NEWSLETTER.match(p.name)
             date = parse_date(m, year) if m else None
             # A newsletter is dated for the Sunday, so allow it from the Friday before.

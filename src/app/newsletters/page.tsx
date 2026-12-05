@@ -3,16 +3,20 @@ import { shareCard, sharePhoto } from '@/lib/share';
 import { PageHeader, Section } from '@/components/site/Bits';
 import { Reveal } from '@/components/site/Reveal';
 import { getNewsletters, longDate } from '@/lib/data';
+import { ADVENT_PHOTO, isAdvent } from '@/lib/content';
 
 // Re-read content from the database at most every 5 minutes
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const photo = isAdvent() ? sharePhoto(ADVENT_PHOTO.src, ADVENT_PHOTO.alt) : sharePhoto('/img/caol-snow-blue-hour.jpg', 'St John the Evangelist, Caol, in snow at first light');
+  return {
   title: 'Newsletter',
   description: 'Read or download the weekly newsletter of the Catholic parish of Caol and Glenfinnan: Mass intentions, notices and the week ahead at St John’s, Caol and St Mary & St Finnan, Glenfinnan.',
   alternates: { canonical: '/newsletters' },
-  openGraph: shareCard('/newsletters', sharePhoto('/img/caol-snow-blue-hour.jpg', 'St John the Evangelist, Caol, in snow at first light')),
-};
+  openGraph: shareCard('/newsletters', photo),
+  };
+}
 
 export default async function NewslettersPage() {
   const newsletters = await getNewsletters();
@@ -20,7 +24,7 @@ export default async function NewslettersPage() {
 
   return (
     <>
-      <PageHeader title="Parish newsletter" lede="Published every weekend with the notices, anniversaries and the programme for the week ahead." image="/img/caol-nave.jpg" />
+      <PageHeader title="Parish newsletter" lede="Published every weekend with the notices, anniversaries and the programme for the week ahead." image={isAdvent() ? ADVENT_PHOTO.src : '/img/caol-nave.jpg'} />
       <Section>
         {!latest ? (
           <p className="lede max-w-[56ch]">Printed copies are available at both churches each Sunday. The online archive will return here shortly.</p>

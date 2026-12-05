@@ -4,6 +4,7 @@ import { ArticleList } from '@/components/site/ArticleView';
 import { BookFeature } from '@/components/site/BookFeature';
 import { PageHeader, Section } from '@/components/site/Bits';
 import { getArticles } from '@/lib/data';
+import { ADVENT_PHOTO, isAdvent } from '@/lib/content';
 
 // Re-read content from the database at most every 5 minutes
 export const revalidate = 300;
@@ -19,7 +20,7 @@ export default async function Page() {
   const articles = await getArticles('homily');
   return (
     <>
-      <PageHeader title="Homilies" lede="Fr Charles’s Sunday homilies, to read again during the week or to share with someone who could not be at Mass." image="/img/caol-interior.jpg" />
+      <PageHeader title="Homilies" lede="Fr Charles’s Sunday homilies, to read again during the week or to share with someone who could not be at Mass." image={isAdvent() ? ADVENT_PHOTO.src : '/img/caol-interior.jpg'} />
       <Section>
         <ArticleList articles={articles} base="/homilies" empty="Homilies will appear here each week." />
       </Section>

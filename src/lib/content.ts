@@ -243,6 +243,7 @@ export const FOCUS: Record<string, string> = {
   '/img/glenfinnan-church-snow.jpg': '36% 50%',
   '/img/glenfinnan-church-blue-sky.jpg': '70% 50%',
   '/img/caol-snow-blue-hour.jpg': '62% 50%',
+  '/img/st-johns-caol-sanctuary-advent.jpg': '50% 50%',
   '/img/glenfinnan-stag.jpg': '54% 50%',
   '/img/loch-shiel-hills.jpg': '82% 50%', // keeps the water of Loch Shiel in the tall arch crop
   '/img/glenfinnan-lady-chapel.jpg': '50% 66%',
@@ -254,3 +255,16 @@ export const FOCUS: Record<string, string> = {
 };
 
 export const focus = (src: string) => ({ objectPosition: FOCUS[src] ?? '50% 50%' });
+
+/**
+ * Seasonal photo of St John's sanctuary dressed for Advent (taken 5 Dec 2026).
+ * Shown from the First Sunday of Advent to Christmas Eve, then the usual photo returns by itself.
+ */
+export const ADVENT_PHOTO = { src: '/img/st-johns-caol-sanctuary-advent.jpg', alt: 'The sanctuary of St John’s, Caol, dressed in purple for Advent' };
+export function isAdvent(now = new Date()): boolean {
+  const london = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/London' }));
+  const y = london.getFullYear();
+  const christmas = new Date(y, 11, 25);
+  const firstSunday = new Date(y, 11, 25 - (christmas.getDay() || 7) - 21);
+  return london >= firstSunday && london < christmas;
+}
