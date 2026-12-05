@@ -42,7 +42,9 @@ function londonOffset(y: number, m: number, d: number): string {
   const name = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', timeZoneName: 'shortOffset' })
     .formatToParts(new Date(Date.UTC(y, m - 1, d, 12)))
     .find((p) => p.type === 'timeZoneName')?.value ?? 'GMT';
-  return name === 'GMT' ? '+00:00' : '+01:00';
+  // Servers word this as "GMT", "GMT+0" or "GMT+1"; read the number rather than the label.
+  const hours = Number(name.replace(/^GMT/, '').split(':')[0] || 0);
+  return hours === 1 ? '+01:00' : '+00:00';
 }
 
 /**
