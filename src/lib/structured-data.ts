@@ -35,6 +35,40 @@ export function sundayMassTimes(schedule: ScheduleItem[], church: string): strin
 
 const hhmm = (mins: number) => `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}:00`;
 
+const WEEKDAY_INDEX: Record<string, number> = { Sunday: 0, Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6 };
+
+/** UK clock offset ("+00:00" in winter, "+01:00" in summer) on a given calendar day. */
+function londonOffset(y: number, m: number, d: number): string {
+  const name = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', timeZoneName: 'shortOffset' })
+    .formatToParts(new Date(Date.UTC(y, m - 1, d, 12)))
+    .find((p) => p.type === 'timeZoneName')?.value ?? 'GMT';
+  return name === 'GMT' ? '+00:00' : '+01:00';
+}
+
+/**
+ * Next time this weekly service happens, as an ISO date-time with the UK offset.
+ * Google's event checks need a real startDate even for a weekly service; the page is
+ * rebuilt every few minutes, so this always points at the coming week.
+ */
+function nextOccurrence(weekday: string, mins: number, plusMins = 0, now = new Date()): string {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'long', hourCycle: 'h23' })
+      .formatToParts(now).map((p) => [p.type, p.value]),
+  );
+  const today = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day));
+  const nowMins = +parts.hour * 60 + +parts.minute;
+  let ahead = (WEEKDAY_INDEX[weekday] - WEEKDAY_INDEX[parts.weekday] + 7) % 7;
+  if (ahead === 0 && nowMins >= mins) ahead = 7;
+  const day = new Date(today.getTime() + ahead * 86400000);
+  const total = mins + plusMins;
+  const y = day.getUTCFullYear(), m = day.getUTCMonth() + 1, d = day.getUTCDate();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${y}-${pad(m)}-${pad(d)}T${pad(Math.floor(total / 60))}:${pad(total % 60)}:00${londonOffset(y, m, d)}`;
+}
+
+/** Rough length of each kind of service, for endDate. */
+const serviceLength = (title: string) => (/adoration/i.test(title) ? 30 : /reconciliation|confession/i.test(title) ? 20 : 60);
+
 function churchNode(c: (typeof CHURCHES)[keyof typeof CHURCHES], schedule?: ScheduleItem[]) {
   const node: Record<string, unknown> = {
     '@type': 'CatholicChurch',
@@ -66,6 +100,11 @@ function churchNode(c: (typeof CHURCHES)[keyof typeof CHURCHES], schedule?: Sche
       node.event = services.map((s) => ({
         '@type': 'Event',
         name: `${s.title} at ${c.name}, ${c.place}`,
+        description: `${s.title} every ${s.weekday} at ${formatMinutes(s.minutes)} at ${c.name}, ${c.place}. All are welcome. Changes for feast days are shown on the parish calendar.`,
+        startDate: nextOccurrence(s.weekday, s.minutes),
+        endDate: nextOccurrence(s.weekday, s.minutes, serviceLength(s.title)),
+        eventStatus: 'https://schema.org/EventScheduled',
+        image: `${PARISH.url}${c.hero}`,
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         isAccessibleForFree: true,
         location: { '@id': churchId(c.slug) },
