@@ -25,7 +25,7 @@ export function BookFeature() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/what-remains" className="btn btn-gorse">
-              {christmas ? 'See the book and order for Christmas' : 'See the book'}
+              {christmas ? 'See the book and order a gift' : 'See the book'}
             </Link>
           </div>
         </Reveal>

@@ -15,8 +15,8 @@ export const BOOK = {
   publisher: 'Diviset Solutions',
 };
 
-/** The gift wording is shown in November and December and steps back by itself in January. */
-export const isChristmasSeason = (now = new Date()) => now.getUTCMonth() >= 10;
+/** The gift wording runs from 1 November to 15 January, then steps back by itself. There is no order deadline. */
+export const isChristmasSeason = (now = new Date()) => now.getUTCMonth() >= 10 || (now.getUTCMonth() === 0 && now.getUTCDate() <= 15);
 
 /** Last order date for delivery in the UK before Christmas (Royal Mail and Bookvault timings). Update each year. */
 export const CHRISTMAS_LAST_ORDER = { date: '2026-12-10', label: 'Thursday 10 December' };

@@ -3,7 +3,7 @@ import { shareCard } from '@/lib/share';
 import Image from 'next/image';
 import { Section } from '@/components/site/Bits';
 import { Reveal } from '@/components/site/Reveal';
-import { BOOK, BOOK_PRAISE, CHRISTMAS_LAST_ORDER, bookHeadline, christmasOrderState, isChristmasSeason } from '@/lib/book';
+import { BOOK, BOOK_PRAISE, bookHeadline, isChristmasSeason } from '@/lib/book';
 
 export const revalidate = 3600;
 
@@ -23,7 +23,6 @@ const OrderButton = ({ className = 'btn-gorse' }: { className?: string }) => (
 
 export default function BookPage() {
   const christmas = isChristmasSeason();
-  const orderState = christmasOrderState();
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Book',
@@ -102,21 +101,8 @@ export default function BookPage() {
               </li>
               {christmas && (
                 <li>
-                  {orderState === 'before' ? (
-                    <>
-                      <span className="font-bold">Order by {CHRISTMAS_LAST_ORDER.label}</span> for delivery in the UK before Christmas. For addresses outside the UK,
-                      please order sooner.
-                    </>
-                  ) : orderState === 'after' ? (
-                    <>
-                      <span className="font-bold">Ordering now?</span> The last date for delivery before Christmas has passed, so your copy may arrive after Christmas
-                      Day.
-                    </>
-                  ) : (
-                    <>
-                      <span className="font-bold">Please order early.</span> Printing and the Christmas post both take time.
-                    </>
-                  )}
+                  <span className="font-bold">A gift for Christmas and the new year.</span> Order any time: each copy is printed to order and is usually on its
+                  way within a few working days.
                 </li>
               )}
               <li>
