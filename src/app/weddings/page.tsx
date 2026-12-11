@@ -18,6 +18,8 @@ import {
   REGISTRAR,
   WEDDING_FAQ,
   WEDDING_PHOTOS,
+  COUPLE_BANNER,
+  COUPLE_GALLERY,
   WEDDING_STEPS,
 } from "@/lib/weddings";
 import { getWeddingDates, weddingDay } from "@/lib/wedding-dates";
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
   description:
     "How to be married at St Mary & St Finnan, Glenfinnan, the Catholic church above Loch Shiel: who can marry here, the papers you need, the Scottish civil forms, and how to send an enquiry.",
   alternates: { canonical: "/weddings" },
-  openGraph: shareCard("/weddings", { url: "/img/weddings/glenfinnan-church-wedding-bride-groom-altar.jpg", width: 1280, height: 720, alt: "A wedding at St Mary & St Finnan, Glenfinnan" }),
+  openGraph: shareCard("/weddings", { url: "/img/weddings/glenfinnan-wedding-couple-loch-shiel-share.jpg", width: 1200, height: 630, alt: "A newly married couple above Loch Shiel at St Mary & St Finnan, Glenfinnan" }),
 };
 
 const DAY = 86400000;
@@ -153,6 +155,22 @@ export default async function WeddingsPage() {
         </div>
       </Section>
 
+      <section className="bg-white pb-12 md:pb-16">
+        <Reveal as="div" image className="wrap">
+          <figure>
+            <Image
+              src={COUPLE_BANNER.src}
+              alt={COUPLE_BANNER.alt}
+              width={COUPLE_BANNER.width}
+              height={COUPLE_BANNER.height}
+              sizes="(max-width: 1280px) 100vw, 1200px"
+              className="h-auto w-full rounded-[2rem]"
+            />
+            <figcaption className="mt-3 font-display text-[1.2rem] italic text-slate">{COUPLE_BANNER.caption}</figcaption>
+          </figure>
+        </Reveal>
+      </section>
+
       {WEDDING_PHOTOS.length >= 4 && <PhotoRibbon photos={WEDDING_PHOTOS} />}
       {WEDDING_PHOTOS.length > 0 && WEDDING_PHOTOS.length < 4 && (
         <section className="bg-white pb-16 md:pb-24">
@@ -238,6 +256,19 @@ export default async function WeddingsPage() {
                   Ring the registrar on {REGISTRAR.phone}
                 </a>
               </div>
+            </Reveal>
+            <Reveal as="div" image className="mt-12 max-w-[560px]">
+              <figure>
+                <Image
+                  src={COUPLE_GALLERY.src}
+                  alt={COUPLE_GALLERY.alt}
+                  width={COUPLE_GALLERY.width}
+                  height={COUPLE_GALLERY.height}
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className="h-auto w-full rounded-[2rem]"
+                />
+                <figcaption className="mt-3 font-display text-[1.2rem] italic text-slate">{COUPLE_GALLERY.caption}</figcaption>
+              </figure>
             </Reveal>
           </div>
           <Reveal image className="hidden lg:sticky lg:top-32 lg:block">
