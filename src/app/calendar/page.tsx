@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AwayNotice, PageHeader, Section, SectionHeading } from '@/components/site/Bits';
 import { Reveal } from '@/components/site/Reveal';
 import { WeekAhead } from '@/components/site/WeekAhead';
+import { ChristmasTimes } from '@/components/site/ChristmasTimes';
 import { CHURCHES, PARISH } from '@/lib/content';
 import { getSchedule } from '@/lib/data';
 import { formatMinutes, weeklyPattern } from '@/lib/schedule';
@@ -42,6 +43,7 @@ export default async function MassTimesPage() {
       <Section tone="mist">
         <SectionHeading title="The next fourteen days" lede="Funerals, feast days and any weeks without weekday Mass are already included." />
         <AwayNotice className="mb-6" />
+        <ChristmasTimes items={schedule} className="mb-8" />
         <WeekAhead items={schedule} days={14} />
       </Section>
 

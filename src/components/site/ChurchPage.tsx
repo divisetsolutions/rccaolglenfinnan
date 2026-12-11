@@ -4,10 +4,12 @@ import { PageHeader, Section, SectionHeading } from '@/components/site/Bits';
 import { Reveal } from '@/components/site/Reveal';
 import { focus, type Church } from '@/lib/content';
 import { getSchedule } from '@/lib/data';
+import { ChristmasTimes } from '@/components/site/ChristmasTimes';
 import { formatMinutes, weeklyPattern } from '@/lib/schedule';
 
 export async function ChurchPage({ church }: { church: Church }) {
-  const pattern = weeklyPattern(await getSchedule(), church.id);
+  const schedule = await getSchedule();
+  const pattern = weeklyPattern(schedule, church.id);
 
   return (
     <>
@@ -19,6 +21,8 @@ export async function ChurchPage({ church }: { church: Church }) {
           This week’s times
         </Link>
       </PageHeader>
+
+      <ChristmasSection schedule={schedule} church={church.id} />
 
       <Section tone="white">
         <div className="grid gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
@@ -100,5 +104,15 @@ export async function ChurchPage({ church }: { church: Church }) {
         </div>
       </Section>
     </>
+  );
+}
+
+async function ChristmasSection({ schedule, church }: { schedule: Awaited<ReturnType<typeof getSchedule>>; church: string }) {
+  const box = ChristmasTimes({ items: schedule, church });
+  if (!box) return null;
+  return (
+    <Section tone="mist">
+      {box}
+    </Section>
   );
 }

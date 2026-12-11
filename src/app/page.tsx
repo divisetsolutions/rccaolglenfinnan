@@ -6,6 +6,7 @@ import { Parallax, Reveal } from '@/components/site/Reveal';
 import { SeasonTag } from '@/components/site/SeasonTag';
 import { TwoChurches } from '@/components/site/TwoChurches';
 import { WeekAhead } from '@/components/site/WeekAhead';
+import { ChristmasTimes } from '@/components/site/ChristmasTimes';
 import { CHURCHES, PARISH, RIBBON } from '@/lib/content';
 import { getArticles, getNewsletters, getSchedule, longDate } from '@/lib/data';
 import { ChurchNews, FALLBACK, type NewsCard } from '@/components/site/FeedSections';
@@ -116,6 +117,7 @@ export default async function Home() {
         <div className="wrap">
           <SectionHeading title="This week in the parish" lede="Kept up to date from the parish office, so what you see here is what is happening." />
           <AwayNotice className="mb-6" />
+          <ChristmasTimes items={schedule} className="mb-8" />
           <WeekAhead items={schedule} />
         </div>
       </section>
