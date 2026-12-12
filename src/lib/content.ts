@@ -59,6 +59,8 @@ export const CHURCHES = {
       { src: '/img/caol-nave.jpg', alt: 'Looking down the nave of St John’s towards the sanctuary' },
       { src: '/img/caol-cross.jpg', alt: 'The Lenten cross at St John’s' },
       { src: '/img/caol-snow-blue-hour.jpg', alt: 'St John’s, Caol, in snow at first light' },
+      { src: '/img/ben-nevis-snow-spring-gorse.jpg', alt: 'Ben Nevis with snow on its summit above spring gorse' },
+      { src: '/img/ben-nevis-fort-william-loch.jpg', alt: 'Ben Nevis over the loch, with Fort William at its foot' },
     ],
     summary:
       'A family church among the houses of Caol, where most of the parish lives and works. Built in 1970, with a wide star of a ceiling that gathers everyone round the altar.',
@@ -99,6 +101,8 @@ export const CHURCHES = {
       { src: '/img/glenfinnan-church-blue-sky.jpg', alt: 'St Mary & St Finnan under a bright sky, with Loch Shiel behind' },
       { src: '/img/glenfinnan-church-snow.jpg', alt: 'St Mary & St Finnan in winter snow' },
       { src: '/img/glenfinnan-stag.jpg', alt: 'A red deer stag at Glenfinnan' },
+      { src: '/img/glenfinnan-church-summer-sunday.jpg', alt: 'St Mary & St Finnan on a bright summer Sunday, seen from the path after Mass' },
+      { src: '/img/glenfinnan-sanctuary-rose-window.jpg', alt: 'The altar and coloured rose window in the sanctuary of St Mary & St Finnan' },
     ],
     summary:
       'A Gothic church on the hillside above Loch Shiel, designed by Edward Welby Pugin and completed in 1873. Pilgrims and travellers from all over the world step inside every day.',
@@ -252,6 +256,10 @@ export const FOCUS: Record<string, string> = {
   '/img/weddings/glenfinnan-church-wedding-bride-groom-altar.jpg': '60% 50%',
   '/img/weddings/glenfinnan-church-wedding-signing-register.jpg': '48% 55%',
   '/img/loch.jpg': '44% 50%',
+  '/img/ben-nevis-snow-spring-gorse.jpg': '33% 50%', // snowy summit kept in the tall crops
+  '/img/ben-nevis-fort-william-loch.jpg': '22% 50%', // Ben Nevis sits far left
+  '/img/glenfinnan-church-summer-sunday.jpg': '54% 50%', // church centred
+  '/img/glenfinnan-sanctuary-rose-window.jpg': '50% 40%', // rose window and altar
 };
 
 export const focus = (src: string) => ({ objectPosition: FOCUS[src] ?? '50% 50%' });

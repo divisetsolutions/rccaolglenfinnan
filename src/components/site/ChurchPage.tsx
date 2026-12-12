@@ -70,7 +70,7 @@ export async function ChurchPage({ church }: { church: Church }) {
       </Section>
 
       <Section>
-        <SectionHeading title="Inside the church" />
+        <SectionHeading title="The church and its setting" />
         <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
           {church.gallery.map((g, i) => (
             <Reveal image key={g.src} delay={(i % 3) * 100} className="mb-5 break-inside-avoid overflow-hidden rounded-3xl">

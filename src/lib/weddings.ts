@@ -25,15 +25,15 @@ export const WEDDING_PHOTOS: { src: string; alt: string; caption: string }[] = [
 /** Photos sent by couples for the website, with their written permission. */
 export const COUPLE_BANNER = {
   src: '/img/weddings/glenfinnan-wedding-couple-loch-shiel.jpg',
-  width: 2400,
-  height: 1092,
+  width: 2000,
+  height: 910,
   alt: 'A newly married couple outside St Mary & St Finnan, Glenfinnan, with Loch Shiel and the hills of Moidart behind them',
   caption: 'Just married, above Loch Shiel',
 };
 export const COUPLE_GALLERY = {
   src: '/img/weddings/glenfinnan-wedding-couple-gallery-rose-window.jpg',
-  width: 1458,
-  height: 1600,
+  width: 1263,
+  height: 1400,
   alt: 'A bride and groom on the gallery of St Mary & St Finnan, Glenfinnan, beneath the rose window, with the open door below looking out to Loch Shiel',
   caption: 'A quiet moment on the gallery after the vows',
 };
