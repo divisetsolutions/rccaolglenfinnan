@@ -204,7 +204,7 @@ export const SACRAMENTS = [
   {
     id: 'becoming-catholic',
     title: 'Becoming Catholic',
-    image: '/img/loch.jpg',
+    image: '/img/glenfinnan-church-summer-sunday.jpg',
     intro: 'The RCIA is a gentle, unhurried way of finding out what Catholics believe and why.',
     body: [
       'The Rite of Christian Initiation of Adults is for anyone who is curious about the faith, whether you were never baptised, were baptised in another Christian tradition, or were baptised Catholic and never went further.',
