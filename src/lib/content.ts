@@ -247,6 +247,8 @@ export const FOCUS: Record<string, string> = {
   '/img/glenfinnan-church-snow.jpg': '36% 50%',
   '/img/glenfinnan-church-blue-sky.jpg': '70% 50%',
   '/img/caol-snow-blue-hour.jpg': '62% 50%',
+  '/img/caol-snow-christmas-warm.jpg': '62% 50%',
+  '/img/glenfinnan-church-christmas-eve-snow.jpg': '55% 60%', // church sits right of centre, a little low
   '/img/st-johns-caol-sanctuary-advent.jpg': '50% 50%',
   '/img/glenfinnan-stag.jpg': '54% 50%',
   '/img/loch-shiel-hills.jpg': '82% 50%', // keeps the water of Loch Shiel in the tall arch crop
@@ -275,4 +277,17 @@ export function isAdvent(now = new Date()): boolean {
   const christmas = new Date(y, 11, 25);
   const firstSunday = new Date(y, 11, 25 - (christmas.getDay() || 7) - 21);
   return london >= firstSunday && london < christmas;
+}
+
+/** Christmas pictures for the homepage pair, 1 December to 6 January. The Glenfinnan one is an illustration, not a photograph. */
+export const CHRISTMAS_HERO: Record<string, { src: string; alt: string }> = {
+  caol: { src: '/img/caol-snow-christmas-warm.jpg', alt: 'St John’s, Caol, in snow' },
+  glenfinnan: { src: '/img/glenfinnan-church-christmas-eve-snow.jpg', alt: 'An illustration of St Mary & St Finnan, Glenfinnan, on a snowy Christmas Eve, its windows and door lit' },
+};
+
+export function isChristmasSeason(now = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', month: 'numeric', day: 'numeric' }).formatToParts(now);
+  const month = Number(parts.find((p) => p.type === 'month')?.value);
+  const day = Number(parts.find((p) => p.type === 'day')?.value);
+  return month === 12 || (month === 1 && day <= 6);
 }

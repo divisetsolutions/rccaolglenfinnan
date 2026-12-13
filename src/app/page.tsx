@@ -7,7 +7,7 @@ import { SeasonTag } from '@/components/site/SeasonTag';
 import { TwoChurches } from '@/components/site/TwoChurches';
 import { WeekAhead } from '@/components/site/WeekAhead';
 import { ChristmasTimes } from '@/components/site/ChristmasTimes';
-import { CHURCHES, PARISH, RIBBON } from '@/lib/content';
+import { CHRISTMAS_HERO, CHURCHES, PARISH, RIBBON, isChristmasSeason } from '@/lib/content';
 import { getArticles, getNewsletters, getSchedule, longDate } from '@/lib/data';
 import { ChurchNews, FALLBACK, type NewsCard } from '@/components/site/FeedSections';
 import { getDioceseNews, getScotlandNews, getVaticanNews } from '@/lib/feeds';
@@ -53,6 +53,7 @@ export default async function Home() {
     ...(scotland[0] ? [{ label: 'Scotland', item: { ...scotland[0], image: scotland[0].image || FALLBACK.scotland } }] : []),
     ...(rome[0] ? [{ label: 'Rome', item: rome[0] }] : []),
   ];
+  const christmas = isChristmasSeason();
   const homily = homilies[0];
   const newsletter = newsletters[0];
 
@@ -98,7 +99,7 @@ export default async function Home() {
               <Parallax key={c.id} speed={speed} className={lift}>
                 <Link href={c.slug} className="group block">
                   <div className="arch-rise" style={{ animationDelay: `${delay}ms` }}>
-                    <ArchPhoto src={c.hero} alt={`${c.name}, ${c.place}`} className="aspect-[3/4] md:aspect-[4/5]" priority drift sizes="(max-width: 768px) 46vw, 300px" />
+                    <ArchPhoto src={christmas ? CHRISTMAS_HERO[c.id].src : c.hero} alt={christmas ? CHRISTMAS_HERO[c.id].alt : `${c.name}, ${c.place}`} className="aspect-[3/4] md:aspect-[4/5]" priority drift sizes="(max-width: 768px) 46vw, 300px" />
                   </div>
                   <p className="fade-up mt-4 font-display text-[1.25rem] font-semibold leading-tight md:text-[1.5rem]" style={{ animationDelay: `${delay + 600}ms` }}>
                     {c.short}
