@@ -7,7 +7,7 @@ import { CHURCHES } from '@/lib/content';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'St John the Evangelist, Caol',
+  title: 'St John the Evangelist Catholic Church, Caol, Fort William',
   description: CHURCHES.caol.summary,
   alternates: { canonical: '/caol' },
   openGraph: shareCard('/caol', sharePhoto('/img/caol-exterior.jpg', 'St John the Evangelist, Caol, under snow')),

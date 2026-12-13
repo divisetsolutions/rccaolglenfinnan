@@ -7,8 +7,8 @@ import { Reveal } from '@/components/site/Reveal';
 import { CHURCHES, PARISH, focus } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Our parish',
-  description: 'The story and life of the Catholic parish of Caol and Glenfinnan: two churches in the West Highlands, one parish family.',
+  title: 'About the Catholic parish of Caol and Glenfinnan',
+  description: 'Caol and Glenfinnan is a Catholic parish in Lochaber with two churches: St John the Evangelist in Caol, Fort William, and St Mary & St Finnan in Glenfinnan, above Loch Shiel.',
   alternates: { canonical: '/about' },
   openGraph: shareCard('/about', sharePhoto('/img/glenfinnan-autumn.jpg', 'St Mary & St Finnan in autumn, with the hills of Loch Shiel behind')),
 };
@@ -25,7 +25,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         title="Our parish"
-        lede="A Catholic community in Lochaber, in the Diocese of Argyll and the Isles. One priest, two churches, and a people who look out for one another."
+        lede="The Catholic parish of Caol and Glenfinnan, in Lochaber and the Diocese of Argyll and the Isles. One priest, two churches, and a people who look out for one another."
         image="/img/glenfinnan-sanctuary-rose-window.jpg"
         imageAlt="The altar and coloured rose window in the sanctuary of St Mary & St Finnan, Glenfinnan"
       />
@@ -36,16 +36,21 @@ export default function AboutPage() {
             <h2 className="display-lg">A parish between the mountain and the loch</h2>
             <div className="mt-6 max-w-[60ch] space-y-5 text-[1.12rem] leading-[1.75]">
               <p>
-                Our parish stretches from the shore of Loch Linnhe at Caol, beside Fort William, out along the Road to the Isles to Glenfinnan. The
-                faith has been kept in these glens for many centuries, and it is alive here still.
+                Our parish stretches from the shore of Loch Linnhe at Caol, Fort William, out along the Road to the Isles to Glenfinnan. The
+                Catholic faith has been kept in these glens for many centuries, and it is alive here still.
               </p>
               <p>
-                Most parishioners live in and around Caol, where St John’s is the everyday home of the parish. Glenfinnan is smaller and quieter, a
-                scattered Highland community whose church is known and loved far beyond Scotland.
+                Most parishioners live in and around Caol, and St John the Evangelist is their parish church, a few minutes from Fort William town
+                centre. Glenfinnan is smaller and quieter, a scattered Highland community. Its Catholic church, St Mary &amp; St Finnan, is known and
+                loved far beyond Scotland.
               </p>
               <p>
                 We belong to the Diocese of Argyll and the Isles, whose cathedral is in Oban. Our parish priest is {PARISH.priest}, a member of the
                 Missionary Society of St Paul.
+              </p>
+              <p>
+                If you are looking for a Catholic church in Caol or Glenfinnan, whether for Sunday Mass on holiday, a wedding, a baptism or a funeral,
+                you are very welcome.
               </p>
             </div>
           </Reveal>
