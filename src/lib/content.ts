@@ -244,7 +244,7 @@ export const FOCUS: Record<string, string> = {
   '/img/glenfinnan-prayer.jpg': '42% 50%',
   '/img/glenfinnan-church-loch-shiel.jpg': '60% 50%', // church on the right, loch on the left
   '/img/loch-linnhe-corran.jpg': '53% 50%', // snowy peak centred
-  '/img/glenfinnan-church-snow.jpg': '36% 50%',
+  '/img/glenfinnan-church-snow.jpg': '52% 50%', // arch tip centred between the two gable crosses (x 1087 and 1162 of 2200)
   '/img/glenfinnan-church-blue-sky.jpg': '70% 50%',
   '/img/caol-snow-blue-hour.jpg': '62% 50%',
   '/img/st-johns-caol-sanctuary-advent.jpg': '50% 50%',
