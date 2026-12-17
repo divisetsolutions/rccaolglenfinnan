@@ -56,6 +56,37 @@ export function ChristmasTimes({ items, church, className = '' }: { items: Sched
           </div>
         ))}
       </div>
+      {today <= window.from.replace(/-24$/, '-26') && <CarolBooklets church={church} />}
     </aside>
+  );
+}
+
+/** Christmas Eve carol service booklets (A5 pages, about 0.2 MB each), shown until 26 December. */
+const BOOKLETS = [
+  { church: 'glenfinnan', label: 'Glenfinnan booklet', href: '/docs/glenfinnan-christmas-carol-service-booklet.pdf' },
+  { church: 'caol', label: 'Caol booklet', href: '/docs/caol-christmas-carol-service-booklet.pdf' },
+];
+
+function CarolBooklets({ church }: { church?: string }) {
+  const list = BOOKLETS.filter((b) => !church || b.church === church);
+  return (
+    <div className="mt-6 border-t border-gorse pt-5">
+      <h3 className="font-bold text-heather">Carol service booklet</h3>
+      <p className="mt-1 text-slate">Follow the order of service on your phone, or print your own copy.</p>
+      <ul className="mt-3 flex flex-wrap gap-3">
+        {list.map((b) => (
+          <li key={b.href}>
+            <a
+              href={b.href}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center whitespace-nowrap rounded-full border-2 border-heather px-4 py-2 font-semibold text-heather hover:bg-heather hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {b.label} <span className="ml-2 text-[0.9rem] font-normal">(PDF)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
