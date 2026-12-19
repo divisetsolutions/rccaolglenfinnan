@@ -138,6 +138,7 @@ export function siteGraph() {
         logo: `${PARISH.url}/img/crest.png`,
         telephone: '+441397719281',
         email: PARISH.email,
+        sameAs: [PARISH.facebook],
         parentOrganization: DIOCESE,
         member: { '@id': PRIEST_ID },
         subOrganization: Object.values(CHURCHES).map((c) => ({ '@id': churchId(c.slug) })),
