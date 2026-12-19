@@ -10,7 +10,7 @@ export const PARISH = {
   email: 'caol@rcdai.org.uk',
   charity: 'SC002876',
   url: 'https://www.rccaolglenfinnan.org.uk',
-  facebook: 'https://www.facebook.com/profile.php?id=61597889304837',
+  facebook: 'https://www.facebook.com/rccaolglenfinnan',
   liturgyToday: 'https://universalis.com/europe.scotland.argyll/today.htm',
   /** Where the website forms are delivered. Empty means visitors are offered their own email instead. */
   formEndpoint: 'https://formspree.io/f/xeaggpvg',
