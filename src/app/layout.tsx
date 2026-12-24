@@ -4,6 +4,7 @@ import './globals.css';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { ArchDefs } from '@/components/site/Bits';
+import { Snowfall } from '@/components/site/Snowfall';
 import { PARISH } from '@/lib/content';
 import { siteGraph } from '@/lib/structured-data';
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <SiteFooter />
         </div>
+        <Snowfall />
       </body>
     </html>
   );
