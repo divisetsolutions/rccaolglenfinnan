@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { seasonOf } from '@/lib/liturgy';
 import { londonNow } from '@/lib/schedule';
 
 /**
- * Gentle falling snow for Advent and the Christmas season.
- * It switches itself on from the First Sunday of Advent and off after the
- * Baptism of the Lord (see seasonOf in lib/liturgy), so nobody has to remember it.
+ * Gentle falling snow, every year from 24 November to 7 January.
+ * It switches itself on and off by date, so nobody has to remember it.
  * Never shown to people who ask their device to reduce motion, never on /admin,
  * and it never catches a click or a scroll (pointer-events: none).
  */
@@ -19,9 +17,11 @@ export function Snowfall() {
 
   useEffect(() => {
     if (pathname?.startsWith('/admin')) return setActive(false);
-    const season = seasonOf(londonNow().date);
+    // Every year from 24 November to 7 January inclusive (UK date).
+    const [, m, d] = londonNow().date.split('-').map(Number);
+    const md = m * 100 + d;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setActive((season === 'advent' || season === 'christmas') && !reduce);
+    setActive((md >= 1124 || md <= 107) && !reduce);
   }, [pathname]);
 
   useEffect(() => {
