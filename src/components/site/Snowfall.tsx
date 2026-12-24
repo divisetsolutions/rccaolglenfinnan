@@ -31,7 +31,7 @@ export function Snowfall() {
     if (!canvas || !ctx) return;
 
     type Flake = { x: number; y: number; r: number; vy: number; drift: number; phase: number; alpha: number };
-    let flakes: Flake[] = [];
+    const flakes: Flake[] = [];
     let w = 0;
     let h = 0;
     let raf = 0;
